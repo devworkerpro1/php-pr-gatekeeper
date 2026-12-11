@@ -1,0 +1,49 @@
+name: Test PR Gatekeeper
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  test-gatekeeper:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+
+      - name: Test Blocked PR
+        run: |
+          echo "--- Testing Bad Pr ---"
+
+          OUTPUT=$(cat payload-bad.json | php webhook.php)
+
+          echo "$OUTPUT"
+
+          if echo "$OUTPUT" | grep -q '"status": "blocked"'; then
+            echo "Success: The bad PR was blocked."
+          else
+            echo "Failure: The bad PR was not blocked."
+            exit 1
+          fi
+
+      - name: Test Approved PR
+        run: |
+          echo "--- Testing Good Pr ---"
+
+          OUTPUT=$(cat payload-good.json | php webhook.php)
+
+          echo "$OUTPUT"
+
+          if echo "$OUTPUT" | grep -q '"status": "approved"'; then
+            echo "Success: The good PR was approved."
+          else
+            echo "Failure: The good PR was not approved."
+            exit 1
+          fi
