@@ -1,0 +1,11 @@
+{
+  "action": "opened",
+  "number": 42,
+  "pull_request": {
+    "user": {
+      "login": "hacker"
+    },
+    "url": "https://api.github.com/repos/demo/repo/pulls/42"
+  },
+  "mock_files": [".env", "index.js"]
+}
