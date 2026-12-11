@@ -1,0 +1,11 @@
+{
+  "action": "opened",
+  "number": 43,
+  "pull_request": {
+    "user": {
+      "login": "trusted-dev"
+    },
+    "url": "https://api.github.com/repos/demo/repo/pulls/43"
+  },
+  "mock_files": ["index.js", "styles.css"]
+}
